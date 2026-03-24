@@ -1,0 +1,16 @@
+# Testing
+pytest==8.3.4
+pytest-html==4.1.1
+allure-pytest==2.13.5
+
+# HTTP
+requests==2.32.3
+
+# Validation
+pydantic==2.10.6
+
+# Environment
+python-dotenv==1.0.0
+
+# Logging
+loguru==0.7.2
