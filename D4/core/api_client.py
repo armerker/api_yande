@@ -48,3 +48,47 @@ class YandexAPI():
         response = self.client.get(f"{self.url}/trash/resources")
         return response
 
+    def get_upload_url(self, path: str, overwrite: bool = True) -> Response:
+        params = {"path": path, "overwrite": str(overwrite).lower()}
+        return self.client.get(f"{self.url}/resources/upload", params=params)
+
+
+
+    def upload_file(self, upload_url: str, file_content: str, content_type: str = "text/plain") -> Response:
+        headers = {"Content-Type": content_type}
+        return self.client.put(upload_url, data=file_content, headers=headers)
+
+    def copy_resource(self, from_path: str, to_path: str) -> Response:
+        """Скопировать файл/папку"""
+        params = {"from": from_path, "path": to_path}
+        response = self.client.post(f"{self.url}/resources/copy", params=params)
+        return response
+
+    def get_download_url(self, path: str) -> Response:
+        params = {"path": path}
+        return self.client.get(f"{self.url}/resources/download", params=params)
+
+    def download_file(self, download_url: str) -> Response:
+        return self.client.get(download_url)
+
+    def get_resource_info(self, path: str) -> Response:
+        """Получить информацию о ресурсе (файл или папка)"""
+        params = {"path": path}
+        response = self.client.get(f"{self.url}/resources", params=params)
+        return response
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

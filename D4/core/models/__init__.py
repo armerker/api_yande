@@ -8,6 +8,13 @@ from core.models.disk_error import (
     DiskNotFoundError,
     DiskPathPointsToExistingDirectoryError,
 )
+from core.models.disk_file import (
+    UploadUrlResponse,
+    DownloadUrlResponse,
+    FileInfoResponse,
+    CopyResponse,
+    CopyConflictError,
+)
 
 __all__ = [
     "DiskResourceResponse",
@@ -19,4 +26,9 @@ __all__ = [
     "ConflictError",
     "DiskNotFoundError",
     "DiskPathPointsToExistingDirectoryError",
+    "UploadUrlResponse",
+    "DownloadUrlResponse",
+    "FileInfoResponse",
+    "CopyResponse",
+    "CopyConflictError",
 ]
